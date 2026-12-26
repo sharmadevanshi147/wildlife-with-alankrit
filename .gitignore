@@ -7,4 +7,6 @@ next-env.d.ts
 .claude
 # Full-size originals stay private
 /photos/
+# Clips not on the site at the moment
+/clips/
 type-study.html

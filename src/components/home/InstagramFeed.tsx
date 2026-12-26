@@ -1,5 +1,6 @@
 import { PLACEHOLDER, instagramUrl, site } from "@/data/site";
 import { Rise } from "../motion";
+import { InstagramGrid } from "./InstagramGrid";
 
 /** His six latest posts, straight from Instagram's own embed. New posts appear by themselves. */
 export function InstagramFeed() {
@@ -10,12 +11,7 @@ export function InstagramFeed() {
         <p className="lede mt-4 max-w-[34ch]">The latest posts, straight from Instagram.</p>
         <div className="mt-8">{instagramUrl ? <a href={instagramUrl} target="_blank" rel="noopener" className="btn btn-line">Follow @{site.instagram}</a> : <span className="todo">{PLACEHOLDER.instagram}</span>}</div>
       </Rise>
-      {instagramUrl && (
-        <div className="@container lg:col-span-8">
-          {/* Two rows of three square posts, plus Instagram's own header and footer. */}
-          <iframe src={`${instagramUrl}embed/`} title={`Latest Instagram posts by ${site.instagram}`} loading="lazy" scrolling="no" className="block h-[calc(66.67cqw+15rem)] w-full rounded-2xl border border-paper/12 bg-white" />
-        </div>
-      )}
+      {instagramUrl && <InstagramGrid src={`${instagramUrl}embed/`} title={`Latest Instagram posts by ${site.instagram}`} />}
     </section>
   );
 }

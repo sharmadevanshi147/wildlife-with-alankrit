@@ -16,7 +16,7 @@ const viewOf = (r: Region | "all"): View => {
   const w = Math.max((x1 - x0) * 2, ((y1 - y0) / RATIO) * 1.55);
   return { w, x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - (w * RATIO) / 2 };
 };
-const LEFT = new Set(["bhandup", "belapur", "uran", "jhalana", "ranthambore", "satpura", "sattal", "pench", "wai", "mandal"]);
+const LEFT = new Set(["bhandup", "belapur", "uran", "jhalana", "ranthambore", "satpura", "sattal", "nainital", "pench", "wai", "mandal"]);
 
 export function PlacesMap() {
   const { b, set, region, setRegion } = useBooking();
@@ -67,9 +67,9 @@ export function PlacesMap() {
                 </button>
               );
             })}
-            {(["mumbai", "pune"] as const).map((r) => {
+            {(["kumaon", "mumbai", "pune"] as const).map((r) => {
               const g = pts.filter((p) => p.region === r);
-              const c = { x: g.reduce((s, p) => s + p.x, 0) / g.length + (r === "mumbai" ? -7 : 9), y: g.reduce((s, p) => s + p.y, 0) / g.length };
+              const c = { x: g.reduce((s, p) => s + p.x, 0) / g.length + { kumaon: 12, mumbai: -7, pune: 9 }[r], y: g.reduce((s, p) => s + p.y, 0) / g.length };
               const on = region === "all";
               return <button key={r} tabIndex={on ? 0 : -1} aria-hidden={!on} aria-label={`Show ${g.length} places: ${regions.find((x) => x.id === r)!.name}`} onClick={() => setRegion(r)} style={pos(c)} className={`absolute z-10 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#b9cdb0] bg-forest/80 text-sm transition-opacity duration-300 ${on ? "" : "pointer-events-none opacity-0"}`}>{g.length}</button>;
             })}

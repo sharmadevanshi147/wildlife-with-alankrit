@@ -30,7 +30,7 @@ export default function Home() {
       <section className="wrap grid items-center gap-12 pt-32 md:grid-cols-12 lg:pt-48">
         <RevealPhoto className="aspect-[4/5] rounded-2xl md:col-span-5"><Photo id="portrait" sizes="(min-width:64rem) 38vw, 92vw" /></RevealPhoto>
         <Rise className="md:col-span-7 lg:col-span-6 lg:col-start-7">
-          <h2 className="h-lg max-w-[12ch]">{aboutTeaser.title}</h2>
+          <h2 className="h-lg max-w-[17ch] text-balance">{aboutTeaser.title}</h2>
           {aboutTeaser.text.map((t) => <p key={t} className="lede mt-6 max-w-[46ch]">{t}</p>)}
           <div className="mt-8"><Signature /></div>
           <Link href="/about/" className="link mt-9 inline-block py-2">Read the full story</Link>
@@ -38,7 +38,7 @@ export default function Home() {
       </section>
 
       <section className="wrap pt-32 lg:pt-48">
-        <Rise><h2 className="h-lg mb-10 max-w-[14ch] lg:mb-14">Five ways into the wild</h2></Rise>
+        <Rise><h2 className="h-lg mb-10 max-w-[22ch] text-balance lg:mb-14">Take a journey into the wild with me</h2></Rise>
         <SafariPanels />
       </section>
 

@@ -15,7 +15,7 @@ import { renderScene } from './scenes.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const at = (...p) => path.join(ROOT, ...p);
 const WIDTHS = [480, 960, 1600, 2400];
-const VERSION = 1;
+const VERSION = 2;
 const photos = JSON.parse(fs.readFileSync(at('src/data/photos.json'), 'utf8'));
 const manifestPath = at('src/data/images.generated.json');
 const old = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
@@ -45,13 +45,13 @@ async function build(id, p) {
   const base = await sharp(src).rotate().toBuffer({ resolveWithObject: true });
   const { width, height } = base.info;
   // Prints are for sale, so the site never serves a file large enough to print well.
-  const cap = id.startsWith('print-') ? 1600 : Infinity;
+  const cap = /^(print|calendar)-/.test(id) ? 1600 : Infinity;
   const widths = WIDTHS.filter((w) => w < width && w <= cap);
   if (!widths.length || (widths.length < WIDTHS.length && width > widths.at(-1) * 1.15 && width <= cap)) widths.push(width);
   for (const w of widths) {
     const img = sharp(base.data).resize(w);
-    await img.clone().avif({ quality: 55, effort: 3 }).toFile(at('public/img', `${id}-${w}.avif`));
-    await img.clone().webp({ quality: 76 }).toFile(at('public/img', `${id}-${w}.webp`));
+    await img.clone().avif({ quality: 74, effort: 3, chromaSubsampling: '4:4:4' }).toFile(at('public/img', `${id}-${w}.avif`));
+    await img.clone().webp({ quality: 88 }).toFile(at('public/img', `${id}-${w}.webp`));
   }
   const tiny = await sharp(base.data).resize(16).webp({ quality: 40 }).toBuffer();
   out[id] = { hash, width, height, widths, blur: `data:image/webp;base64,${tiny.toString('base64')}`, placeholder: !real };
@@ -65,8 +65,8 @@ await Promise.all(Array.from({ length: Math.max(2, Math.min(4, os.cpus().length 
 const ids = Object.keys(photos);
 fs.writeFileSync(manifestPath, JSON.stringify(Object.fromEntries(ids.map((id) => [id, out[id]])), null, 1));
 
-// The social sharing image uses the group safari photo.
-if (originals['type-group'] || !fs.existsSync(at('public/og.jpg'))) await sharp(originals['type-group'] ?? originals['hero-1'] ?? at('photos/placeholders/hero-1.jpg')).rotate().resize(1200, 630, { position: 'bottom' }).jpeg({ quality: 80 }).toFile(at('public/og.jpg'));
+// The social sharing image is the tiger walking ahead of the jeeps.
+if (originals['unused-type-group'] || !fs.existsSync(at('public/og.jpg'))) await sharp(originals['unused-type-group'] ?? originals['hero-1'] ?? at('photos/placeholders/hero-1.jpg')).rotate().resize(1200, 630, { position: 'bottom' }).jpeg({ quality: 80 }).toFile(at('public/og.jpg'));
 
 const missing = ids.filter((id) => out[id].placeholder);
 fs.writeFileSync(at('PHOTOS-NEEDED.md'), missing.length

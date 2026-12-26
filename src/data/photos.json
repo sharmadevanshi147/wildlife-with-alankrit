@@ -17,11 +17,17 @@
     "need": "Hero still or first frame of clip 4",
     "alt": "Tiger walking through tall golden grass"
   },
-  "hero-5": {
-    "ratio": "9:16",
-    "scene": "grass gold 9",
-    "need": "Hero still or first frame of clip 5",
-    "alt": "Tiger walking down a track with a safari jeep behind"
+  "hero-8": {
+    "ratio": "16:9",
+    "scene": "grass gold 7",
+    "need": "First frame of dwarf-kingfishers",
+    "alt": "Two dwarf kingfishers on a branch"
+  },
+  "hero-9": {
+    "ratio": "16:9",
+    "scene": "grass gold 7",
+    "need": "First frame of peacock",
+    "alt": "Peacock with his tail fanned out"
   },
   "closing": {
     "ratio": "3:2",
@@ -36,48 +42,19 @@
     "need": "Portrait of the photographer in the field",
     "alt": "Alankrit watching the light fade, camera in hand"
   },
-  "bts-1": {
-    "ratio": "9:16",
-    "scene": "forest dawn 9",
-    "need": "Alankrit in the jeep",
-    "alt": "Alankrit sitting back in a safari jeep, long lens on his knee"
-  },
-  "bts-2": {
-    "ratio": "9:16",
-    "scene": "forest dawn 9",
-    "need": "Alankrit at Jhalana",
-    "alt": "Alankrit at the Jhalana Leopard Reserve gate with his cameras"
-  },
   "about-intro": {
+    "ratio": "4:3",
+    "scene": "ridge dawn 41",
+    "need": "Wide photo of him at work in the field",
+    "alt": "Alankrit in an open safari jeep, camera on his knee, looking out",
+    "focus": "56% 50%"
+  },
+  "about-cameras": {
     "ratio": "3:4",
     "scene": "ridge dawn 41",
     "need": "Wide photo of him at work in the field",
     "alt": "Alankrit with his camera, leaning on a safari jeep",
-    "focus": "50% 74%"
-  },
-  "about-ladakh": {
-    "ratio": "3:2",
-    "scene": "ridge gold 43",
-    "need": "Leh-Ladakh, taken on the Canon 700D",
-    "alt": "Mountains in Leh-Ladakh"
-  },
-  "about-bhandup": {
-    "ratio": "4:5",
-    "scene": "water forest 44",
-    "need": "Bird at Bhandup",
-    "alt": "Birding at Bhandup"
-  },
-  "about-airoli": {
-    "ratio": "3:2",
-    "scene": "water dawn 45",
-    "need": "Flamingos at Airoli, from the boat",
-    "alt": "Flamingos at Airoli"
-  },
-  "about-bhigwan": {
-    "ratio": "3:2",
-    "scene": "water gold 46",
-    "need": "Bird at Bhigwan",
-    "alt": "Birding at Bhigwan"
+    "focus": "50% 60%"
   },
   "about-lonavala": {
     "ratio": "3:2",
@@ -85,12 +62,6 @@
     "need": "Amur falcons or lesser kestrels at Lonavala",
     "alt": "Amur falcon coming in to land",
     "focus": "50% 60%"
-  },
-  "about-borivali": {
-    "ratio": "4:5",
-    "scene": "forest forest 48",
-    "need": "Leopard or forest at Borivali",
-    "alt": "The forest at Borivali"
   },
   "about-ranthambore": {
     "ratio": "16:9",
@@ -105,25 +76,47 @@
     "need": "Big cat in central India",
     "alt": "Tiger crossing dark water at Umred"
   },
-  "guide-sandeep": {
-    "ratio": "4:5",
-    "scene": "water forest 51",
-    "need": "Portrait of Sandeep Nagare at Bhigwan",
-    "alt": "Guide Sandeep Nagare"
+  "about-lake": {
+    "ratio": "4032:3024",
+    "scene": "forest dawn 9",
+    "need": "Lake at last light",
+    "alt": "Orange sunset over a still lake",
+    "focus": "50% 68%"
+  },
+  "bts-tripod": {
+    "ratio": "3024:4032",
+    "scene": "forest dawn 9",
+    "need": "Behind the scenes",
+    "alt": "Alankrit behind a long lens on a tripod, at the edge of a field",
+    "focus": "56% 50%"
+  },
+  "bts-cameras": {
+    "ratio": "2222:2920",
+    "scene": "forest dawn 9",
+    "need": "Behind the scenes",
+    "alt": "Alankrit on a grassy ridge, holding up two cameras",
+    "focus": "58% 100%"
+  },
+  "bts-lunch": {
+    "ratio": "3024:4032",
+    "scene": "forest dawn 9",
+    "need": "Behind the scenes",
+    "alt": "A plate of dal and roti beside a camera and long lens",
+    "focus": "58% 50%"
   },
   "type-private": {
     "ratio": "3:4",
     "scene": "forest dawn 61",
     "need": "Private safari: one vehicle, or a tiger up close",
-    "alt": "Tiger walking towards the camera on a forest path",
-    "focus": "50% 20%"
+    "alt": "Leopard looking straight at the camera",
+    "focus": "48% 30%"
   },
   "type-group": {
     "ratio": "3:4",
     "scene": "grass gold 62",
     "need": "Group safari: guests in a jeep",
-    "alt": "Tiger walking ahead of a line of safari jeeps",
-    "focus": "38% 100%"
+    "alt": "Chinkara running across open grassland at sunset",
+    "focus": "53% 50%"
   },
   "type-birding": {
     "ratio": "3:4",
@@ -136,21 +129,28 @@
     "ratio": "3:4",
     "scene": "ridge forest 64",
     "need": "Corporate: team outdoors",
-    "alt": "Tiger stepping forward against green forest",
-    "focus": "62% 50%"
+    "alt": "Kalij pheasant on the forest floor",
+    "focus": "72% 50%"
   },
   "type-school": {
     "ratio": "3:4",
     "scene": "water forest 65",
     "need": "School: students in the field, with permission from parents",
-    "alt": "Tiger reaching up to smell the leaves",
-    "focus": "32% 60%"
+    "alt": "Spotted owlet looking straight at the camera",
+    "focus": "62% 50%"
   },
   "print-cat-1": {
     "ratio": "8:7",
     "scene": "grass gold 71",
     "need": "Print: Tiger in tall grass",
     "alt": "Tiger scenting the leaves",
+    "category": "big-cats"
+  },
+  "print-cat-15": {
+    "ratio": "1959:2048",
+    "scene": "forest dawn 9",
+    "need": "Leopard, eye to eye",
+    "alt": "Leopard, eye to eye",
     "category": "big-cats"
   },
   "print-cat-13": {
@@ -174,11 +174,25 @@
     "alt": "Tiger on the forest path",
     "category": "big-cats"
   },
+  "print-cat-16": {
+    "ratio": "2724:3379",
+    "scene": "forest dawn 9",
+    "need": "Tiger, tongue out",
+    "alt": "Tiger, tongue out",
+    "category": "big-cats"
+  },
   "print-cat-7": {
     "ratio": "5:4",
     "scene": "water dawn 4",
     "need": "Tiger, mid-yawn",
     "alt": "Tiger, mid-yawn",
+    "category": "big-cats"
+  },
+  "print-cat-14": {
+    "ratio": "2038:1601",
+    "scene": "forest dawn 9",
+    "need": "Leopard by the thicket",
+    "alt": "Leopard by the thicket",
     "category": "big-cats"
   },
   "print-cat-8": {
@@ -237,6 +251,13 @@
     "alt": "Peacock in full display",
     "category": "birds"
   },
+  "print-bird-14": {
+    "ratio": "1440:1370",
+    "scene": "forest dawn 9",
+    "need": "Vernal hanging parrot",
+    "alt": "Vernal hanging parrot",
+    "category": "birds"
+  },
   "print-bird-6": {
     "ratio": "1702:1468",
     "scene": "water dawn 5",
@@ -249,6 +270,13 @@
     "scene": "forest dawn 6",
     "need": "Oriental dwarf kingfisher",
     "alt": "Oriental dwarf kingfisher",
+    "category": "birds"
+  },
+  "print-bird-15": {
+    "ratio": "6720:4480",
+    "scene": "forest dawn 9",
+    "need": "Blue-winged minla",
+    "alt": "Blue-winged minla",
     "category": "birds"
   },
   "print-bird-9": {
@@ -293,27 +321,6 @@
     "alt": "Lesser yellownape",
     "category": "birds"
   },
-  "print-rep-1": {
-    "ratio": "3:2",
-    "scene": "water forest 91",
-    "need": "Print: Crocodile at the bank",
-    "alt": "Crocodile at the bank",
-    "category": "reptiles"
-  },
-  "print-rep-2": {
-    "ratio": "1:1",
-    "scene": "grass forest 92",
-    "need": "Print: Lizard on bark",
-    "alt": "Lizard on bark",
-    "category": "reptiles"
-  },
-  "print-rep-3": {
-    "ratio": "2:3",
-    "scene": "forest night 93",
-    "need": "Print: Snake after rain",
-    "alt": "Snake after rain",
-    "category": "reptiles"
-  },
   "print-land-4": {
     "ratio": "6124:4082",
     "scene": "forest dawn 9",
@@ -321,25 +328,11 @@
     "alt": "Chinkara at sunset",
     "category": "landscapes"
   },
-  "print-land-1": {
-    "ratio": "3:2",
-    "scene": "ridge dawn 95",
-    "need": "Print: Leh-Ladakh ridgeline",
-    "alt": "Leh-Ladakh ridgeline",
-    "category": "landscapes"
-  },
-  "print-land-2": {
-    "ratio": "3:2",
-    "scene": "ridge forest 96",
-    "need": "Print: Western Ghats in monsoon",
-    "alt": "Western Ghats in monsoon",
-    "category": "landscapes"
-  },
-  "print-land-3": {
-    "ratio": "2:3",
-    "scene": "night night 97",
-    "need": "Print: Forest under stars",
-    "alt": "Forest under stars",
+  "print-land-5": {
+    "ratio": "4032:3024",
+    "scene": "forest dawn 9",
+    "need": "Last light on the lake",
+    "alt": "Last light on the lake",
     "category": "landscapes"
   },
   "calendar-cover": {
@@ -352,73 +345,162 @@
   "calendar-01": {
     "ratio": "3:2",
     "scene": "ridge dawn 101",
-    "need": "Calendar photo for January",
-    "alt": "January 2027"
+    "need": "Leopard by the thicket",
+    "alt": "Leopard by the thicket",
+    "focus": "50% 60%"
   },
   "calendar-02": {
     "ratio": "3:2",
     "scene": "water dawn 102",
-    "need": "Calendar photo for February",
-    "alt": "February 2027"
+    "need": "Kingfisher bursting out of the water",
+    "alt": "Kingfisher bursting out of the water",
+    "focus": "50% 45%"
   },
   "calendar-03": {
     "ratio": "3:2",
     "scene": "grass gold 103",
-    "need": "Calendar photo for March",
-    "alt": "March 2027"
+    "need": "Flamingos taking off",
+    "alt": "Flamingos taking off",
+    "focus": "50% 60%"
   },
   "calendar-04": {
     "ratio": "3:2",
     "scene": "forest dawn 104",
-    "need": "Calendar photo for April",
-    "alt": "April 2027"
+    "need": "Chinkara running at sunset",
+    "alt": "Chinkara running at sunset",
+    "focus": "50% 60%"
   },
   "calendar-05": {
     "ratio": "3:2",
     "scene": "grass gold 105",
-    "need": "Calendar photo for May",
-    "alt": "May 2027"
+    "need": "Two tigers on a misty track",
+    "alt": "Two tigers on a misty track",
+    "focus": "50% 60%"
   },
   "calendar-06": {
     "ratio": "3:2",
     "scene": "ridge forest 106",
-    "need": "Calendar photo for June",
-    "alt": "June 2027"
+    "need": "Kalij pheasant",
+    "alt": "Kalij pheasant",
+    "focus": "50% 40%"
   },
   "calendar-07": {
     "ratio": "3:2",
     "scene": "forest forest 107",
-    "need": "Calendar photo for July",
-    "alt": "July 2027"
+    "need": "Peacock dancing",
+    "alt": "Peacock dancing",
+    "focus": "50% 80%"
   },
   "calendar-08": {
     "ratio": "3:2",
     "scene": "ridge forest 108",
-    "need": "Calendar photo for August",
-    "alt": "August 2027"
+    "need": "Dwarf kingfisher with its catch",
+    "alt": "Dwarf kingfisher with its catch",
+    "focus": "50% 25%"
   },
   "calendar-09": {
     "ratio": "3:2",
     "scene": "water forest 109",
-    "need": "Calendar photo for September",
-    "alt": "September 2027"
+    "need": "Blue-winged minla",
+    "alt": "Blue-winged minla",
+    "focus": "50% 40%"
   },
   "calendar-10": {
     "ratio": "3:2",
     "scene": "grass forest 110",
-    "need": "Calendar photo for October",
-    "alt": "October 2027"
+    "need": "Crested serpent eagle",
+    "alt": "Crested serpent eagle",
+    "focus": "50% 35%"
   },
   "calendar-11": {
     "ratio": "3:2",
     "scene": "sky gold 111",
-    "need": "Calendar photo for November",
-    "alt": "November 2027"
+    "need": "Amur falcon landing",
+    "alt": "Amur falcon landing",
+    "focus": "50% 45%"
   },
   "calendar-12": {
     "ratio": "3:2",
     "scene": "night night 112",
-    "need": "Calendar photo for December",
-    "alt": "December 2027"
+    "need": "Last light on the lake",
+    "alt": "Last light on the lake",
+    "focus": "50% 70%"
+  },
+  "about-flamingos": {
+    "ratio": "1536:1024",
+    "scene": "forest dawn 9",
+    "need": "Flamingos running across the water to take off",
+    "alt": "Flamingos running across the water to take off"
+  },
+  "about-jhalana": {
+    "ratio": "1125:2000",
+    "scene": "forest dawn 9",
+    "need": "Alankrit with his cameras at the Jhalana Leopard sign",
+    "alt": "Alankrit with his cameras at the Jhalana Leopard sign",
+    "focus": "50% 78%"
+  },
+  "about-crocodile": {
+    "ratio": "1260:1080",
+    "scene": "forest dawn 9",
+    "need": "Crocodile resting on the bank with its mouth open",
+    "alt": "Crocodile resting on the bank with its mouth open"
+  },
+  "print-bird-16": {
+    "ratio": "6000:4000",
+    "scene": "forest dawn 9",
+    "need": "Crested serpent eagle",
+    "alt": "Crested serpent eagle",
+    "category": "birds"
+  },
+  "print-bird-17": {
+    "ratio": "1536:1024",
+    "scene": "forest dawn 9",
+    "need": "Flamingos taking off",
+    "alt": "Flamingos taking off",
+    "category": "birds"
+  },
+  "print-rep-4": {
+    "ratio": "1260:1080",
+    "scene": "forest dawn 9",
+    "need": "Crocodile on the bank",
+    "alt": "Crocodile on the bank",
+    "category": "reptiles"
+  },
+  "print-cat-17": {
+    "ratio": "1280:852",
+    "scene": "forest dawn 9",
+    "need": "Tiger marking a tree",
+    "alt": "Tiger marking a tree",
+    "category": "big-cats"
+  },
+  "hero-elephants": {
+    "ratio": "16:9",
+    "scene": "forest dawn 9",
+    "need": "Elephant with two calves",
+    "alt": "Elephant with two calves"
+  },
+  "hero-langur": {
+    "ratio": "9:16",
+    "scene": "forest dawn 9",
+    "need": "Langur holding her baby",
+    "alt": "Langur holding her baby"
+  },
+  "hero-kingfisher": {
+    "ratio": "1238:1080",
+    "scene": "forest dawn 9",
+    "need": "Kingfisher on a branch",
+    "alt": "Kingfisher on a branch"
+  },
+  "hero-owlet": {
+    "ratio": "16:9",
+    "scene": "forest dawn 9",
+    "need": "Spotted owlet on a branch",
+    "alt": "Spotted owlet on a branch"
+  },
+  "hero-cubs": {
+    "ratio": "16:9",
+    "scene": "forest dawn 9",
+    "need": "Tigress and cubs in the mist",
+    "alt": "Tigress and cubs in the mist"
   }
 }

@@ -17,12 +17,13 @@ if (what !== 'push') {
   fs.writeFileSync(path.join(pages, '.nojekyll'), ''); // GitHub would otherwise skip the _next folder
 }
 if (what !== 'build') {
-  const read = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8' }).trim();
-  const git = (...a) => execFileSync('git', a, { cwd: pages, stdio: 'inherit' });
+  // The site is committed on top of main, so clips and photos already on GitHub are not uploaded a second time. Push main first.
+  const env = { ...process.env, GIT_INDEX_FILE: path.join(root, '.git', 'pages-index') };
+  const git = (...a) => execFileSync('git', ['-c', 'core.autocrlf=false', '-c', 'core.longpaths=true', ...a], { cwd: root, env, encoding: 'utf8', maxBuffer: 1e9 }).trim();
   fs.rmSync(path.join(pages, '.git'), { recursive: true, force: true });
-  git('init', '-q', '-b', 'gh-pages');
-  git('config', 'user.name', read('config', 'user.name')); git('config', 'user.email', read('config', 'user.email'));
-  git('config', 'core.autocrlf', 'false'); git('config', 'core.longpaths', 'true'); git('config', 'gc.auto', '0'); git('config', 'maintenance.auto', 'false'); git('config', 'http.postBuffer', '209715200');
-  git('add', '-A'); git('commit', '-q', '-m', 'Publish site');
-  git('push', '--force', `https://github.com/${OWNER}/${REPO}.git`, 'gh-pages');
+  fs.rmSync(env.GIT_INDEX_FILE, { force: true });
+  git(`--work-tree=${pages}`, 'add', '-A', '-f', '.');
+  const site = git('commit-tree', git('write-tree'), '-p', 'HEAD', '-m', 'Publish site');
+  fs.rmSync(env.GIT_INDEX_FILE, { force: true });
+  execFileSync('git', ['push', '--force', `https://github.com/${OWNER}/${REPO}.git`, `${site}:refs/heads/gh-pages`], { cwd: root, stdio: 'inherit' });
 }

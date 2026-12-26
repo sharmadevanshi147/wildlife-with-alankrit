@@ -89,6 +89,9 @@ img, video, canvas, a:has(img), button:has(img) { -webkit-touch-callout: none; -
 @keyframes page-in { from { opacity: 0; } }
 
 /* Hero stills and clips */
+.clip-box { container-type: size; }
+/* Shows one part of an untouched original, scaled once by the browser to cover the slide */
+@media (min-width: 48rem) { .clip-framed { --k: max(100cqw / var(--cw), 100cqh / var(--ch)); position: absolute; max-width: none; width: calc(var(--k) * var(--fw)); height: calc(var(--k) * var(--fh)); left: calc((100cqw - var(--k) * var(--cw)) * var(--px) - var(--k) * var(--cx)); top: calc((100cqh - var(--k) * var(--ch)) * var(--py) - var(--k) * var(--cy)); } }
 .hero-slide { opacity: 0; transition: opacity 2.4s ease-in-out; }
 .hero-slide[data-on="true"] { opacity: 1; }
 .hero-slide[data-on="true"] img { animation: drift 14s ease-out both; }
@@ -148,7 +151,7 @@ html[data-seen] .splash { display: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 
-/* Upright hero clips fade out of black on wide screens. --fade is where the picture is fully clear. */
+/* Upright hero clips fade out of black on wide screens. Keep it short: a long fade leaves a murky, half-dark band over the animal. --fade is where the picture is fully clear. */
 @media (min-width: 48rem) {
-  .clip-fade { --f: var(--fade, 70%); mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .05) calc(var(--f) * .17), rgb(0 0 0 / .2) calc(var(--f) * .34), rgb(0 0 0 / .5) calc(var(--f) * .53), rgb(0 0 0 / .8) calc(var(--f) * .7), rgb(0 0 0 / .95) calc(var(--f) * .84), #000 var(--f)); }
+  .clip-fade { --f: var(--fade, 34%); mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.009) calc(var(--f) * 0.1), rgb(0 0 0 / 0.058) calc(var(--f) * 0.2), rgb(0 0 0 / 0.163) calc(var(--f) * 0.3), rgb(0 0 0 / 0.317) calc(var(--f) * 0.4), rgb(0 0 0 / 0.500) calc(var(--f) * 0.5), rgb(0 0 0 / 0.683) calc(var(--f) * 0.6), rgb(0 0 0 / 0.837) calc(var(--f) * 0.7), rgb(0 0 0 / 0.942) calc(var(--f) * 0.8), rgb(0 0 0 / 0.991) calc(var(--f) * 0.9), #000 var(--f)); }
 }

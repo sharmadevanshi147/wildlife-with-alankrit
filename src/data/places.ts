@@ -1,8 +1,9 @@
-export type Region = "big-cats" | "himalaya" | "mumbai" | "pune";
+export type Region = "big-cats" | "himalaya" | "kumaon" | "mumbai" | "pune";
 
 export const regions: { id: Region; name: string; line: string }[] = [
   { id: "big-cats", name: "Big cats", line: "Tiger and leopard country" },
   { id: "himalaya", name: "Himalayan birding", line: "Hill forests and mountain birds" },
+  { id: "kumaon", name: "Nainital and Kumaon", line: "Lakes, oak forest and hill birds" },
   { id: "mumbai", name: "Mumbai birding", line: "Wetlands and hills around Mumbai and Navi Mumbai" },
   { id: "pune", name: "Pune and Satara birding", line: "Grassland, water and the Western Ghats" },
 ];
@@ -20,9 +21,13 @@ export const places: Place[] = [
   { id: "satpura", name: "Satpura", state: "Madhya Pradesh", region: "big-cats", lat: 22.5, lon: 78.2, note: "Rugged hills, and a slower kind of safari." },
   { id: "panna", name: "Panna", state: "Madhya Pradesh", region: "big-cats", lat: 24.65, lon: 80.0, note: "Gorges, plateaus and the Ken river." },
   { id: "corbett", name: "Corbett", state: "Uttarakhand", region: "big-cats", lat: 29.53, lon: 78.77, note: "Elephants, tigers and Himalayan foothills." },
-  { id: "sattal", name: "Sattal", state: "Uttarakhand", region: "himalaya", lat: 29.35, lon: 79.53, note: "Lakes and oak forest, busy with birds." },
   { id: "mandal", name: "Mandal", state: "Uttarakhand", region: "himalaya", lat: 30.45, lon: 79.27, note: "A quiet valley near Chopta." },
   { id: "sikkim", name: "Sikkim", state: "Sikkim", region: "himalaya", lat: 27.4, lon: 88.45, note: "Birds from warm valleys up to the snowline." },
+  { id: "nainital", name: "Nainital", state: "Uttarakhand", region: "kumaon", lat: 29.38, lon: 79.46, note: "A lake town ringed by forested hills." },
+  { id: "sattal", name: "Sattal", state: "Uttarakhand", region: "kumaon", lat: 29.35, lon: 79.53, note: "Lakes and oak forest, busy with birds." },
+  { id: "bhimtal", name: "Bhimtal", state: "Uttarakhand", region: "kumaon", lat: 29.35, lon: 79.56, note: "A wide lake with quiet woods around it." },
+  { id: "shyamkhet", name: "Shyamkhet", state: "Uttarakhand", region: "kumaon", lat: 29.4, lon: 79.54, note: "Tea gardens and pine slopes near Bhowali." },
+  { id: "ranikhet", name: "Ranikhet", state: "Uttarakhand", region: "kumaon", lat: 29.64, lon: 79.43, note: "Pine and oak forest, with long views of the Himalaya." },
   { id: "bhandup", name: "Bhandup", state: "Maharashtra", region: "mumbai", lat: 19.14, lon: 72.96, note: "A pumping station that birds adore." },
   { id: "airoli", name: "Airoli", state: "Maharashtra", region: "mumbai", lat: 19.15, lon: 73.0, note: "Flamingos on Thane Creek, seen by boat." },
   { id: "belapur", name: "CBD Belapur", state: "Maharashtra", region: "mumbai", lat: 19.02, lon: 73.04, note: "Creek and hillside inside the city." },

@@ -9,7 +9,7 @@ export const categories: { id: Category; name: string }[] = [
   { id: "landscapes", name: "Landscapes" },
 ];
 
-/** Set price to a number in rupees, e.g. 4500. null shows "Price to be added". */
+/** Set price to a number in rupees, e.g. 4500. null shows "Price on WhatsApp". */
 export const printSizes: { size: string; price: number | null }[] = [
   { size: "12 × 18 in", price: null },
   { size: "16 × 24 in", price: null },
@@ -17,7 +17,8 @@ export const printSizes: { size: string; price: number | null }[] = [
 ];
 
 export const calendar = {
-  size: "Size to be added",
+  /** e.g. "12 × 18 in". While empty, the size is not shown. */
+  size: "",
   price: null as number | null,
 };
 
@@ -32,4 +33,4 @@ export const prints: Print[] = Object.entries(photos as Record<string, Row>)
     return { id, title: p.alt, category: p.category as Category, ratio: w / h };
   });
 
-export const rupees = (n: number | null, empty = "Price to be added") => (n === null ? empty : `₹ ${n.toLocaleString("en-IN")}`);
+export const rupees = (n: number | null, empty = "Price on WhatsApp") => (n === null ? empty : `₹ ${n.toLocaleString("en-IN")}`);

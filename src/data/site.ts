@@ -9,7 +9,7 @@ export const site = {
   /** Used in search results. */
   intro: "Private and group wildlife safaris across India.",
   /** The line under the logo in the footer. */
-  tagline: "Come for the tiger. Stay for the forest.",
+  tagline: "See you in the forest.",
   /** Full web address, e.g. "https://example.com". Also needed for search engines. */
   url: "",
   /** Set to true on launch day. Until then search engines are told to stay away. */

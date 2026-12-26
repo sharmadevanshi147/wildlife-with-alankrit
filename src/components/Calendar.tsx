@@ -50,8 +50,8 @@ export function Calendar() {
             <span aria-live="polite" className="ml-2 font-serif text-xl">{label(p)}</span>
           </div>
           <dl className="mt-9 max-w-sm">
-            <div className="flex justify-between border-t border-paper/15 py-4"><dt>Size</dt><dd className={calendar.size.includes("to be added") ? "todo" : ""}>{calendar.size}</dd></div>
-            <div className="flex justify-between border-y border-paper/15 py-4"><dt>Price</dt><dd className={calendar.price === null ? "todo" : ""}>{rupees(calendar.price)}</dd></div>
+            {calendar.size && <div className="flex justify-between border-t border-paper/15 py-4"><dt>Size</dt><dd>{calendar.size}</dd></div>}
+            <div className="flex justify-between border-y border-paper/15 py-4"><dt>Price</dt><dd>{rupees(calendar.price)}</dd></div>
           </dl>
           <a className="btn btn-solid mt-7" target="_blank" rel="noopener" href={whatsappLink(`Hello, I would like to order the 2027 calendar.${calendar.price !== null ? `\nPrice: ${rupees(calendar.price)}` : ""}\nCopies: 1`)}><WhatsAppIcon /> Order on WhatsApp</a>
         </div>

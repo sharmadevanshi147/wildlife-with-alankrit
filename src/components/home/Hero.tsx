@@ -13,6 +13,11 @@ export function Hero() {
   const [ready, setReady] = useState(false); // later slides wait until the page has loaded
   const box = useRef<HTMLDivElement>(null);
 
+  const framing = (f: number[], at = "0% 50%") => {
+    const [px, py] = at.split(" ").map((n) => parseFloat(n) / 100);
+    return { "--fw": f[0], "--fh": f[1], "--cx": f[2], "--cy": f[3], "--cw": f[4], "--ch": f[5], "--px": px, "--py": py };
+  };
+
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
     const go = () => setReady(true);
@@ -33,13 +38,15 @@ export function Hero() {
     <section className="relative h-svh min-h-[36rem]">
       <div ref={box} className="absolute inset-x-0 top-0 h-[112%] [mask-image:linear-gradient(#000_62%,transparent)]">
         {(clips.length ? clips : hero.stills).map((s, i) => (
-          <div key={i} className="hero-slide absolute inset-0 overflow-hidden bg-night" data-on={i === on} aria-hidden={i !== on}>
+          <div key={i} className="hero-slide clip-box absolute inset-0 overflow-hidden bg-night" data-on={i === on} aria-hidden={i !== on}>
             {typeof s === "string" ? (
               (i === 0 || ready) && <Photo id={s} sizes="100vw" priority={i === 0} tag={false} />
             ) : (
               <>
-                <video style={{ "--lift": s.lift, "--fade": s.fade, "--zoom": s.zoom, "--phone": s.focus?.[0], "--wide": s.focus?.[1] } as CSSProperties} muted loop playsInline preload={i === 0 ? "auto" : "none"} poster={i === 0 || ready ? imageUrl(s.still, 960) : undefined} className={`h-full w-full object-cover ${s.portrait ? "object-[var(--phone,60%_50%)] md:absolute md:right-0 md:w-[60%] md:object-[var(--wide,50%_45%)] clip-fade" : "object-[var(--phone,50%_50%)] md:object-[var(--wide,0%_50%)]"} ${s.lift ? "max-md:origin-top-left max-md:-translate-y-(--lift) max-md:scale-[var(--zoom,1)] max-md:[mask-image:linear-gradient(#000_70%,transparent)]" : ""}`}>
-                  {(i === 0 || ready) && <>{s.mobile && <source src={asset(s.mobile)} media="(max-width: 767px)" type="video/mp4" />}{s.webm && <source src={asset(s.webm)} type="video/webm" />}<source src={asset(s.mp4)} type="video/mp4" /></>}
+                {/* A framed clip shows its still from here, because the still is already cropped. It goes once the clip plays. */}
+                {s.frame && ready && <img src={imageUrl(s.still, 1600)} alt="" style={{ animation: "none", "--lift": s.lift, "--phone": s.focus?.[0], "--wide": s.focus?.[1] } as CSSProperties} className={`absolute inset-0 h-full w-full object-cover object-[var(--phone,50%_50%)] md:object-[var(--wide,0%_50%)] ${s.lift ? "max-md:-translate-y-(--lift) max-md:[mask-image:linear-gradient(#000_70%,transparent)]" : ""}`} />}
+                <video style={{ "--lift": s.lift, "--fade": s.fade, "--zoom": s.zoom, "--phone": s.focus?.[0], "--wide": s.focus?.[1], ...(s.frame ? framing(s.frame, s.focus?.[1]) : {}) } as CSSProperties} onPlaying={(e) => { const still = e.currentTarget.previousElementSibling as HTMLElement | null; if (still) still.style.visibility = "hidden"; }} muted loop playsInline preload={i === 0 || (ready && playing && i === (on + 1) % count) ? "auto" : "none"} poster={!s.frame && (i === 0 || ready) ? imageUrl(s.still, 1600) : undefined} className={`relative h-full w-full object-cover ${s.frame ? "clip-framed" : ""} ${s.portrait ? "object-[var(--phone,60%_50%)] md:absolute md:right-0 md:w-[60%] md:object-[var(--wide,50%_45%)] clip-fade" : "object-[var(--phone,50%_50%)] md:object-[var(--wide,0%_50%)]"} ${s.lift ? "max-md:origin-top-left max-md:-translate-y-(--lift) max-md:scale-[var(--zoom,1)] max-md:[mask-image:linear-gradient(#000_70%,transparent)]" : ""}`}>
+                  {(i === 0 || ready) && <>{s.mobile && <source src={asset(s.mobile)} media="(max-width: 767px)" type="video/mp4" />}{s.raw && <source src={asset(s.raw)} type={`video/mp4; codecs="${s.rawCodec}"`} />}{s.webm && <source src={asset(s.webm)} type="video/webm" />}<source src={asset(s.mp4)} type="video/mp4" /></>}
                 </video>
               </>
             )}
