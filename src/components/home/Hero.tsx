@@ -38,21 +38,22 @@ export function Hero() {
     <section className="relative h-svh min-h-[36rem]">
       <div ref={box} className="absolute inset-x-0 top-0 h-[112%] [mask-image:linear-gradient(#000_62%,transparent)]">
         {(clips.length ? clips : hero.stills).map((s, i) => (
-          <div key={i} className="hero-slide clip-box absolute inset-0 overflow-hidden bg-night" data-on={i === on} aria-hidden={i !== on}>
+          <div key={i} className="hero-slide clip-box absolute inset-0 overflow-hidden bg-canopy" data-on={i === on} aria-hidden={i !== on}>
             {typeof s === "string" ? (
               (i === 0 || ready) && <Photo id={s} sizes="100vw" priority={i === 0} tag={false} />
             ) : (
               <>
                 {/* A framed clip shows its still from here, because the still is already cropped. It goes once the clip plays. */}
                 {s.frame && ready && <img src={imageUrl(s.still, 1600)} alt="" style={{ animation: "none", "--lift": s.lift, "--phone": s.focus?.[0], "--wide": s.focus?.[1] } as CSSProperties} className={`absolute inset-0 h-full w-full object-cover object-[var(--phone,50%_50%)] md:object-[var(--wide,0%_50%)] ${s.lift ? "max-md:-translate-y-(--lift) max-md:[mask-image:linear-gradient(#000_70%,transparent)]" : ""}`} />}
-                <video style={{ "--lift": s.lift, "--fade": s.fade, "--zoom": s.zoom, "--phone": s.focus?.[0], "--wide": s.focus?.[1], ...(s.frame ? framing(s.frame, s.focus?.[1]) : {}) } as CSSProperties} onPlaying={(e) => { const still = e.currentTarget.previousElementSibling as HTMLElement | null; if (still) still.style.visibility = "hidden"; }} muted loop playsInline preload={i === 0 || (ready && playing && i === (on + 1) % count) ? "auto" : "none"} poster={!s.frame && (i === 0 || ready) ? imageUrl(s.still, 1600) : undefined} className={`relative h-full w-full object-cover ${s.frame ? "clip-framed" : ""} ${s.portrait ? "object-[var(--phone,60%_50%)] md:absolute md:right-0 md:w-[60%] md:object-[var(--wide,50%_45%)] clip-fade" : "object-[var(--phone,50%_50%)] md:object-[var(--wide,0%_50%)]"} ${s.lift ? "max-md:origin-top-left max-md:-translate-y-(--lift) max-md:scale-[var(--zoom,1)] max-md:[mask-image:linear-gradient(#000_70%,transparent)]" : ""}`}>
+                <video style={{ "--lift": s.lift, "--fade": s.fade, "--zoom": s.zoom, "--phone": s.focus?.[0], "--wide": s.focus?.[1], ...(s.frame ? framing(s.frame, s.focus?.[1]) : {}) } as CSSProperties} onPlaying={(e) => { const still = e.currentTarget.previousElementSibling as HTMLElement | null; if (still) still.style.visibility = "hidden"; }} muted loop playsInline preload={i === 0 || (ready && playing && i === (on + 1) % count) ? "auto" : "none"} poster={!s.frame && (i === 0 || ready) ? imageUrl(s.still, 1600) : undefined} className={`relative h-full w-full object-cover ${s.frame ? "clip-framed" : ""} ${s.portrait ? "object-[var(--phone,60%_50%)] md:absolute md:right-0 md:w-[60%] md:object-[var(--wide,50%_45%)] " : "object-[var(--phone,50%_50%)] md:object-[var(--wide,0%_50%)]"} ${s.lift ? "max-md:origin-top-left max-md:-translate-y-(--lift) max-md:scale-[var(--zoom,1)] max-md:[mask-image:linear-gradient(#000_70%,transparent)]" : ""}`}>
                   {(i === 0 || ready) && <>{s.mobile && <source src={asset(s.mobile)} media="(max-width: 767px)" type="video/mp4" />}{s.raw && <source src={asset(s.raw)} type={`video/mp4; codecs="${s.rawCodec}"`} />}{s.webm && <source src={asset(s.webm)} type="video/webm" />}<source src={asset(s.mp4)} type="video/mp4" /></>}
                 </video>
+                {s.portrait && <div aria-hidden className="clip-melt" style={{ "--fade": s.fade } as CSSProperties} />}
               </>
             )}
             {/* Shade behind the text. Upright clips need none on wide screens, as the text sits on plain black. */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgb(5_7_6/.5),rgb(5_7_6/.5)_65%,rgb(5_7_6/.2))] md:hidden" />
-            <div className={`absolute inset-0 bg-[linear-gradient(180deg,rgb(5_7_6/.5),transparent_28%),linear-gradient(15deg,rgb(5_7_6/.7),transparent_60%),linear-gradient(90deg,rgb(5_7_6/.78),transparent_68%)] ${typeof s !== "string" && s.portrait ? "md:hidden" : ""}`} />
+            <div className="absolute inset-0 bg-[linear-gradient(rgb(8_18_12/.5),rgb(8_18_12/.5)_65%,rgb(8_18_12/.2))] md:hidden" />
+            <div className={`absolute inset-0 bg-[linear-gradient(180deg,rgb(8_18_12/.5),transparent_28%),linear-gradient(15deg,rgb(8_18_12/.7),transparent_60%),linear-gradient(90deg,rgb(8_18_12/.8),transparent_68%)] ${typeof s !== "string" && s.portrait ? "md:hidden" : ""}`} />
           </div>
         ))}
       </div>

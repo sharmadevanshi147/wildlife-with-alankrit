@@ -17,7 +17,7 @@ const contacts = [
 export function Footer() {
   return (
     <footer className="relative mt-24 px-3 pb-3">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_80%_at_18%_75%,#18251c,transparent),radial-gradient(40%_70%_at_88%_55%,#111b15,transparent)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_80%_at_18%_75%,#1d3325,transparent),radial-gradient(40%_70%_at_88%_55%,#15261c,transparent)]" />
       <div className="glass rounded-[1.75rem] px-6 py-12 text-center lg:px-14 lg:py-16">
         <Logo variant="full" className="mx-auto w-full max-w-80" />
         <p className="mt-7 text-balance font-serif text-2xl leading-snug">{site.tagline}</p>

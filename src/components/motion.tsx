@@ -48,8 +48,8 @@ export function Sky() {
   const night = useTransform(p, [0.62, 0.9], [0, 1]);
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-night">
-      <m.div className="absolute inset-0" style={{ opacity: dawn, background: "linear-gradient(180deg,#131a16 0%,#0c110e 55%,#080b09 100%)" }} />
-      <m.div className="absolute inset-0" style={{ opacity: forest, background: "radial-gradient(120% 90% at 75% 0%,#0d140f 0%,#080c09 50%,#050706 100%)" }} />
+      <m.div className="absolute inset-0" style={{ opacity: dawn, background: "linear-gradient(180deg,#0c1a12 0%,#0c1a12 60%,#0a160f 100%)" }} />
+      <m.div className="absolute inset-0" style={{ opacity: forest, background: "radial-gradient(120% 90% at 75% 0%,#13271b 0%,#0c1a12 50%,#08110c 100%)" }} />
       <m.div className="absolute inset-0" style={{ opacity: night }}>
         <svg className="h-full w-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 700">
           {STARS.map(([x, y, r, o], i) => <circle key={i} cx={x} cy={y} r={r} opacity={o} fill="#e9efe2" />)}
