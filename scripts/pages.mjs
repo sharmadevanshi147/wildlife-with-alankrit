@@ -25,5 +25,5 @@ if (what !== 'build') {
   git(`--work-tree=${pages}`, 'add', '-A', '-f', '.');
   const site = git('commit-tree', git('write-tree'), '-p', 'HEAD', '-m', 'Publish site');
   fs.rmSync(env.GIT_INDEX_FILE, { force: true });
-  execFileSync('git', ['push', '--force', `https://github.com/${OWNER}/${REPO}.git`, `${site}:refs/heads/gh-pages`], { cwd: root, stdio: 'inherit' });
+  execFileSync('git', ['-c', 'pack.useSparse=false', 'push', '--force', `https://github.com/${OWNER}/${REPO}.git`, `${site}:refs/heads/gh-pages`], { cwd: root, stdio: 'inherit' });
 }
