@@ -22,7 +22,7 @@ if (what !== 'build') {
   fs.rmSync(path.join(pages, '.git'), { recursive: true, force: true });
   git('init', '-q', '-b', 'gh-pages');
   git('config', 'user.name', read('config', 'user.name')); git('config', 'user.email', read('config', 'user.email'));
-  git('config', 'core.autocrlf', 'false'); git('config', 'http.postBuffer', '209715200');
+  git('config', 'core.autocrlf', 'false'); git('config', 'core.longpaths', 'true'); git('config', 'gc.auto', '0'); git('config', 'maintenance.auto', 'false'); git('config', 'http.postBuffer', '209715200');
   git('add', '-A'); git('commit', '-q', '-m', 'Publish site');
   git('push', '--force', `https://github.com/${OWNER}/${REPO}.git`, 'gh-pages');
 }
