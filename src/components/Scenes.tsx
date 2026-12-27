@@ -57,7 +57,7 @@ function SceneCard({ scene }: { scene: Scene }) {
             <video ref={video} src={asset(`/video/${scene.video}.mp4`)} poster={asset(`/video/${scene.video}.webp`)} preload="none" muted loop={!on} playsInline controls={on} controlsList="nodownload noremoteplayback" disablePictureInPicture className="h-full w-full object-cover" />
             {!on && (
               <button aria-label={`Play video${scene.caption ? `: ${scene.caption}` : ""}`} onClick={() => { clearTimeout(wait.current); setOn(true); video.current?.play().catch(() => setOn(false)); }} className="group absolute inset-0 grid place-items-center">
-                <span className={`glass grid h-14 w-14 place-items-center rounded-full transition-[scale,color,opacity] ${peek ? "opacity-0" : ""} duration-500 ease-slow group-hover:scale-110 group-hover:text-amber`}><svg viewBox="0 0 24 24" className="ml-1 h-5 w-5" fill="currentColor" aria-hidden><path d="M8 5v14l11-7z" /></svg></span>
+                <span className={`play-dot grid h-14 w-14 place-items-center rounded-full transition-[scale,color,opacity] ${peek ? "opacity-0" : ""} duration-500 ease-slow group-hover:scale-110 group-hover:text-amber`}><svg viewBox="0 0 24 24" className="ml-1 h-5 w-5" fill="currentColor" aria-hidden><path d="M8 5v14l11-7z" /></svg></span>
               </button>
             )}
           </>

@@ -115,8 +115,8 @@
     "ratio": "3:4",
     "scene": "grass gold 62",
     "need": "Group safari: guests in a jeep",
-    "alt": "Chinkara running across open grassland at sunset",
-    "focus": "53% 50%"
+    "alt": "Flamingos taking off together",
+    "focus": "38% 55%"
   },
   "type-birding": {
     "ratio": "3:4",
@@ -129,15 +129,15 @@
     "ratio": "3:4",
     "scene": "ridge forest 64",
     "need": "Corporate: team outdoors",
-    "alt": "Kalij pheasant on the forest floor",
-    "focus": "72% 50%"
+    "alt": "Elephant leading two calves",
+    "focus": "52% 50%"
   },
   "type-school": {
     "ratio": "3:4",
     "scene": "water forest 65",
     "need": "School: students in the field, with permission from parents",
-    "alt": "Spotted owlet looking straight at the camera",
-    "focus": "62% 50%"
+    "alt": "Baby langur in its mother's arms",
+    "focus": "50% 40%"
   },
   "print-cat-1": {
     "ratio": "8:7",
@@ -502,5 +502,47 @@
     "scene": "forest dawn 9",
     "need": "Tigress and cubs in the mist",
     "alt": "Tigress and cubs in the mist"
+  },
+  "fill-gaze": {
+    "ratio": "1000:600",
+    "scene": "forest dawn 9",
+    "need": "Tiger",
+    "alt": "Tiger"
+  },
+  "fill-walks": {
+    "ratio": "1900:1125",
+    "scene": "forest dawn 9",
+    "need": "Tiger",
+    "alt": "Tiger"
+  },
+  "fill-langur": {
+    "ratio": "2500:1500",
+    "scene": "forest dawn 9",
+    "need": "Langur",
+    "alt": "Langur"
+  },
+  "fill-kingfisher": {
+    "ratio": "2100:1080",
+    "scene": "forest dawn 9",
+    "need": "Kingfisher",
+    "alt": "Kingfisher"
+  },
+  "fill-owlet": {
+    "ratio": "2300:1080",
+    "scene": "forest dawn 9",
+    "need": "Owlet",
+    "alt": "Owlet"
+  },
+  "fill-nilgai": {
+    "ratio": "2500:1500",
+    "scene": "forest dawn 9",
+    "need": "Nilgai",
+    "alt": "Nilgai"
+  },
+  "hero-nilgai": {
+    "ratio": "9:16",
+    "scene": "forest dawn 9",
+    "need": "Nilgai below, langur above",
+    "alt": "Nilgai below, langur above"
   }
 }
