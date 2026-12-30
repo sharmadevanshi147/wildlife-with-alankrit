@@ -1,0 +1,7 @@
+:HL["/wildlife-with-alankrit/_next/static/chunks/0-obw16z_0qov.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Noto+Serif+Display&display=swap","style"]
+:HL["https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap","style"]
+:HL["/wildlife-with-alankrit/brand/logo.webp","image",{"fetchPriority":"high"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"KWyG-8WSzBJm3_KSmUVVp","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

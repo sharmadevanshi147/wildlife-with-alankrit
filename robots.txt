@@ -1,0 +1,4 @@
+User-Agent: *
+Disallow: /
+
+Sitemap: https://sharmadevanshi147.github.io/wildlife-with-alankrit/sitemap.xml
