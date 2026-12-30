@@ -1,9 +1,11 @@
 "use client";
 import { asset } from "@/lib/asset";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { hero, type HeroClip } from "@/data/home";
 import { Photo, imageUrl } from "../Photo";
+
+const FADE = 2.4; // seconds, the same as .hero-slide in globals.css
 
 /** Where a picture sits when it covers the hero: its size, the part to show, and which side to keep. */
 const framing = (f: number[], at = "0% 50%") => {
@@ -31,15 +33,16 @@ export function Hero() {
     if (box.current) io.observe(box.current);
     return () => { removeEventListener("load", go); io.disconnect(); };
   }, []);
-  useEffect(() => {
-    if (!run || !ready) return;
-    const t = setTimeout(() => { setLast(on); setOn((on + 1) % count); }, (clips[on]?.seconds ?? 7.5) * 1000);
+  const next = useCallback(() => { setLast(on); setOn((on + 1) % count); }, [on, count]);
+  useEffect(() => { // a clip says itself when it is done, a still waits its time
+    if (!run || !ready || clips.length) return;
+    const t = setTimeout(next, 7500);
     return () => clearTimeout(t);
-  }, [on, run, ready, count, clips]);
+  }, [run, ready, next, clips]);
 
   return (
     <section className="relative h-svh min-h-[36rem]">
-      <div ref={box} className="absolute inset-x-0 top-0 h-[112%] [mask-image:linear-gradient(#000_62%,transparent)]">
+      <div ref={box} className="absolute inset-0 isolate">
         {(clips.length ? clips : hero.stills).map((s, i) => {
           // Only the clip on screen, the one leaving and the one coming next exist. The rest take no memory.
           const here = i === on || (ready && (i === last || i === (on + 1) % count));
@@ -47,7 +50,7 @@ export function Hero() {
             <div key={i} className="hero-slide clip-box absolute inset-0 overflow-hidden bg-canopy" data-on={i === on} aria-hidden={i !== on}>
               {here && (typeof s === "string"
                 ? <><Photo id={s} sizes="100vw" priority={i === 0} tag={false} /><Shade /></>
-                : <Clip clip={s} on={i === on} run={run} />)}
+                : <Clip clip={s} on={i === on} run={run} onDone={ready ? next : undefined} />)}
             </div>
           );
         })}
@@ -66,24 +69,40 @@ export function Hero() {
   );
 }
 
-function Clip({ clip: s, on, run }: { clip: HeroClip; on: boolean; run: boolean }) {
+function Clip({ clip: s, on, run, onDone }: { clip: HeroClip; on: boolean; run: boolean; onDone?: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   useEffect(() => {
     const v = video.current;
     if (!v) return;
-    if (!on || !run) return v.pause();
+    if (!run) return v.pause();
+    if (!on) { // keeps moving while it fades out, so it never freezes on screen
+      const t = setTimeout(() => v.pause(), FADE * 1000 + 200);
+      return () => clearTimeout(t);
+    }
     if (s.rate) v.playbackRate = s.rate;
     v.play().catch(() => {});
   }, [on, run, s.rate]);
+  useEffect(() => { // hands over early enough for the fade to finish before the clip does
+    const v = video.current;
+    if (!v || !on || !run || !onDone) return;
+    const rate = s.rate ?? 1;
+    let waited = 0;
+    const t = setInterval(() => {
+      waited += 0.2;
+      const end = Math.min((s.seconds ?? 7.5) * rate, (v.duration || 99) - (FADE + 0.3) * rate);
+      if (v.currentTime >= end || waited > 16) onDone();
+    }, 200);
+    return () => clearInterval(t);
+  }, [on, run, onDone, s.rate, s.seconds]);
 
   const w = s.wide;
-  const lift = s.lift ? "max-md:-translate-y-(--lift) max-md:[mask-image:linear-gradient(#000_70%,transparent)]" : "";
-  const vars = { "--lift": s.lift, "--phone": s.focus?.[0], "--wide": s.focus?.[1] } as CSSProperties;
+  const lift = s.whole ? "clip-whole" : s.lift ? "max-md:-top-(--lift) max-md:h-[calc(100%+var(--lift))]" : "";
+  const vars = { "--lift": s.lift, "--phone": s.focus?.[0], "--wide": s.focus?.[1], "--left": s.whole } as CSSProperties;
   const film = (
-    <video ref={video} muted loop playsInline preload="auto" poster={s.frame ? undefined : imageUrl(s.still, 1600)} onPlaying={() => setStarted(true)}
-      style={{ ...vars, ...(s.frame ? framing(s.frame, s.focus?.[1]) : {}), ...(w ? { "--x": w.x / w.size[0], "--y": w.y } : {}) } as CSSProperties}
-      className={`relative h-full w-full object-cover object-[var(--phone,50%_50%)] ${s.frame ? "clip-framed" : ""} ${w ? "clip-in" : "md:object-[var(--wide,0%_50%)]"} ${lift}`}>
+    <video ref={video} muted playsInline preload="auto" poster={s.frame ? undefined : imageUrl(s.still, 1600)} onPlaying={() => setStarted(true)}
+      style={{ ...vars, ...(s.frame ? framing(s.frame, s.focus?.[1]) : {}), ...(w ? { "--x": w.x / w.size[0], "--y": w.y, "--t": (w.top ?? 0) / w.size[1], "--soft": `${w.soft * 100}%`, "--h": (w.height ?? w.size[1]) / w.size[1] } : {}) } as CSSProperties}
+      className={`relative h-full w-full object-cover object-[var(--phone,50%_50%)] ${s.frame ? "clip-framed" : ""} ${w ? `clip-in ${w.top ? "clip-float" : ""}` : "md:object-[var(--wide,0%_50%)]"} ${lift}`}>
       {s.mobile && <source src={asset(s.mobile)} media="(max-width: 767px)" type="video/mp4" />}
       <source src={asset(s.mp4)} type="video/mp4" />
     </video>

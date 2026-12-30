@@ -38,16 +38,16 @@ export default function Book() {
         <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">{customise.map((c) => <div key={c.title}><dt className="h-md font-serif">{c.title}</dt><dd className="mt-2 text-mist">{c.text}</dd></div>)}</dl>
       </section>
 
-      <section className={`wrap ${gap}`}><Rise><h2 className="h-lg mb-8">Places we go</h2></Rise><PlacesMap /></section>
+      <section className={`wrap ${gap}`}><Rise><h2 className="h-lg mb-8 text-center">Places we go</h2></Rise><PlacesMap /></section>
 
       <section className={`wrap grid gap-10 lg:grid-cols-12 ${gap}`}>
         <Rise className="lg:col-span-5"><h2 className="h-lg max-w-[10ch]">What&apos;s included</h2><p className="lede mt-6 max-w-[38ch]">{included.note}</p></Rise>
         <ul className="lg:col-span-6 lg:col-start-7">{included.items.map((x) => <li key={x} className="h-md border-t border-paper/12 py-4 font-serif">{x}</li>)}</ul>
       </section>
 
-      <section className={`wrap ${gap}`}><Rise><h2 className="h-lg mb-12">Best time to visit</h2></Rise><Seasons /></section>
+      <section className={`wrap ${gap}`}><Rise><h2 className="h-lg mb-12 text-center">Best time to visit</h2></Rise><Seasons /></section>
 
-      <section id="enquire" className={`wrap ${gap}`}><h2 className="h-lg mb-10">Tell us your plan</h2><BookingForm /></section>
+      <section id="enquire" className={`wrap ${gap}`}><h2 className="h-lg mb-10 text-center">Tell us your plan</h2><BookingForm /></section>
 
       <section className={`wrap grid gap-10 lg:grid-cols-12 ${gap}`}>
         <h2 className="h-lg lg:col-span-4">Good to know</h2>

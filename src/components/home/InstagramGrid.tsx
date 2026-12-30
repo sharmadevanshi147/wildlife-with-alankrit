@@ -17,7 +17,7 @@ export function InstagramGrid({ src, title }: { src: string; title: string }) {
     return () => { io.disconnect(); clearTimeout(timer.current); };
   }, []);
   return (
-    <div className="@container lg:col-span-8">
+    <div className="@container mx-auto max-w-5xl">
       <div ref={box} className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-forest">
         <iframe src={src} title={title} loading="lazy" scrolling="no" onLoad={() => show(1200)} className={`absolute inset-x-0 -top-[147px] h-[calc(100%+15rem)] w-full transition-opacity duration-1000 @min-[482px]:-top-[158px] ${shown ? "" : "opacity-0"}`} />
       </div>

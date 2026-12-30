@@ -14,13 +14,13 @@ export function Header() {
   return (
     <>
       <header className="fixed inset-x-0 top-3 z-50 px-3 lg:top-5">
-        <div className="glass mx-auto flex max-w-[72rem] items-center justify-between gap-4 rounded-full py-1.5 pl-4 pr-1.5 sm:pl-6">
-          <Link href="/" aria-label={`${siteName}, home`} className="flex min-h-11 min-w-0 items-center"><Logo className="w-36 sm:w-52" /></Link>
+        <div className="bar glass mx-auto flex max-w-[72rem] items-center justify-between gap-4 rounded-full py-1.5 pl-4 pr-1.5 sm:pl-6">
+          <Link href="/" aria-label={`${siteName}, home`} className="flex min-h-11 min-w-0 items-center"><Logo className="bar-logo w-36 sm:w-52" /></Link>
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex gap-1">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} aria-current={current(n.href)} className="block rounded-full px-4 py-2 text-base text-mist transition-colors duration-300 hover:text-paper aria-[current=page]:bg-paper/10 aria-[current=page]:text-paper">{n.label}</Link>
+                  <Link href={n.href} aria-current={current(n.href)} className="bar-link block rounded-full text-mist transition-colors duration-300 hover:text-paper aria-[current=page]:bg-paper/10 aria-[current=page]:text-paper">{n.label}</Link>
                 </li>
               ))}
             </ul>

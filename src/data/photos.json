@@ -129,15 +129,15 @@
     "ratio": "3:4",
     "scene": "ridge forest 64",
     "need": "Corporate: team outdoors",
-    "alt": "Elephant leading two calves",
-    "focus": "52% 50%"
+    "alt": "A tiger walking ahead of safari jeeps full of people",
+    "focus": "42% 50%"
   },
   "type-school": {
     "ratio": "3:4",
     "scene": "water forest 65",
     "need": "School: students in the field, with permission from parents",
-    "alt": "Baby langur in its mother's arms",
-    "focus": "50% 40%"
+    "alt": "A tiger cub hugging its mother",
+    "focus": "74% 50%"
   },
   "print-cat-1": {
     "ratio": "8:7",
@@ -534,7 +534,7 @@
     "alt": "Owlet"
   },
   "fill-nilgai": {
-    "ratio": "2500:1500",
+    "ratio": "4000:2050",
     "scene": "forest dawn 9",
     "need": "Nilgai",
     "alt": "Nilgai"
@@ -544,5 +544,11 @@
     "scene": "forest dawn 9",
     "need": "Nilgai below, langur above",
     "alt": "Nilgai below, langur above"
+  },
+  "fill-elephants": {
+    "ratio": "2350:2000",
+    "scene": "forest dawn 9",
+    "need": "Elephants",
+    "alt": "Elephants"
   }
 }

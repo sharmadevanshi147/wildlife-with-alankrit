@@ -3,7 +3,7 @@ import type { Scene } from "./home";
 /** The About page reads as one story, top to bottom. Keep that order when changing a part. */
 export const about = {
   title: "The long way into the forest",
-  intro: "I'm Alankrit. I've spent ten years with a camera, from the creeks near Mumbai to the tiger forests of central India. It all began with a gift from my father.",
+  intro: "I'm Alankrit. I've spent more than ten years with a camera, from the creeks near Mumbai to the tiger forests of central India. It all began with a gift from my father.",
   service: {
     title: "First, there were people",
     text: "I started in hotels, took to the skies as cabin crew, then worked in retail operations. The uniform kept changing. The job never did: notice what someone needs before they have to ask.",

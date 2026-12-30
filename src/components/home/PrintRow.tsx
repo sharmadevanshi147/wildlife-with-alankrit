@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Print } from "@/data/shop";
 import { Framed } from "../Framed";
 
 const SPEED = 38; // pixels a second
 
 /** Framed prints that keep moving. Drag or swipe to push them along; a click opens that print in the gallery. */
-export function PrintRow({ prints }: { prints: Print[] }) {
+export function PrintRow({ prints, children }: { prints: Print[]; children?: ReactNode }) {
   const box = useRef<HTMLDivElement>(null), row = useRef<HTMLUListElement>(null);
   const [playing, setPlaying] = useState(true);
   const s = useRef({ x: 0, hold: false, focus: false, playing: true, moved: 0 }).current;
@@ -43,10 +43,10 @@ export function PrintRow({ prints }: { prints: Print[] }) {
 
   return (
     <div>
-      <div ref={box} className="touch-pan-y cursor-grab select-none overflow-x-clip active:cursor-grabbing [--h:clamp(12rem,25vw,20rem)]">
+      <div ref={box} className="touch-pan-y cursor-grab select-none overflow-x-clip active:cursor-grabbing [--h:clamp(13rem,28vw,23rem)] [--mount:clamp(0.25rem,0.5vw,0.5rem)]">
         <ul ref={row} className="flex w-max items-center will-change-transform">
           {[0, 1].map((copy) => prints.map((p) => (
-            <li key={`${copy}${p.id}`} aria-hidden={copy === 1} className="shrink-0 pr-[clamp(1.25rem,4vw,3.5rem)]">
+            <li key={`${copy}${p.id}`} aria-hidden={copy === 1} className="shrink-0 pr-[clamp(1rem,2.4vw,2.25rem)]">
               <Link href={`/prints/?print=${p.id}`} tabIndex={copy ? -1 : undefined} draggable={false} aria-label={`See ${p.title} in the gallery`} onClick={(e) => { if (s.moved > 6) e.preventDefault(); }}
                 className="block transition-transform duration-700 ease-slow hover:-translate-y-2" style={{ width: `calc(var(--h) * ${p.ratio.toFixed(4)} + 2 * var(--mount) + 14px)` }}>
                 <Framed id={p.id} ratio={p.ratio} sizes="(min-width:64rem) 30rem, 70vw" />
@@ -55,7 +55,8 @@ export function PrintRow({ prints }: { prints: Print[] }) {
           )))}
         </ul>
       </div>
-      <div className="wrap mt-12 flex justify-center">
+      <div className="wrap mt-10 flex items-center justify-center gap-3">
+        {children}
         <button onClick={() => setPlaying(!playing)} aria-label={playing ? "Stop the prints moving" : "Start the prints moving"} className="glass grid h-11 w-11 place-items-center rounded-full">
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>{playing ? <path d="M7 5h3.200v14H7zM13.800 5H17v14h-3.200z" /> : <path d="M8 5v14l11-7z" />}</svg>
         </button>

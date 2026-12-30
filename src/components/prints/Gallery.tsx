@@ -92,9 +92,9 @@ function Grid({ open }: { open: (i: number) => void }) {
   const [cat, setCat] = useState<Category | "all">("all");
   return (
     <section id="all-photos" className="wrap pt-24 lg:pt-36">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-        <h2 className="h-lg">Every photo</h2>
-        <div role="group" aria-label="Filter photos" className="flex flex-wrap gap-2">
+      <div className="mb-10 flex flex-col items-center gap-6">
+        <h2 className="h-lg text-center">Every photo</h2>
+        <div role="group" aria-label="Filter photos" className="flex flex-wrap justify-center gap-2">
           <button className="chip" aria-pressed={cat === "all"} onClick={() => setCat("all")}>All</button>
           {categories.map((c) => <button key={c.id} className="chip" aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{c.name}</button>)}
         </div>

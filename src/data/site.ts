@@ -8,8 +8,6 @@ export const site = {
   name: "Alankrit Sharma",
   /** Used in search results. */
   intro: "Private and group wildlife safaris across India.",
-  /** The line under the logo in the footer. */
-  tagline: "See you in the forest.",
   /** Full web address, e.g. "https://example.com". Also needed for search engines. */
   url: "",
   /** Set to true on launch day. Until then search engines are told to stay away. */
@@ -28,6 +26,11 @@ export const site = {
   logoNav: asset("/brand/logo-nav.webp"),
   signature: asset("/brand/signature.webp"),
 };
+
+/** Shown in the footer of every page. */
+export const photoNotice = "Every photograph here was taken by Alankrit Sharma and is protected by copyright. Using one without his written permission will lead to legal action.";
+
+export const designer = { name: "Designshi (Devanshi\u00a0Sharma)", url: "https://sharmadevanshi147.github.io/designshi/" };
 
 export const PLACEHOLDER = {
   name: "Brand Name",

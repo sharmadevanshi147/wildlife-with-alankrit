@@ -27,7 +27,7 @@ export function Scenes({ rows }: { rows: Scene[][] }) {
 /** Width divided by height. */
 const shape = (s: Scene) => s.ratio ?? (s.wide ? 16 / 9 : 9 / 16);
 
-function SceneCard({ scene }: { scene: Scene }) {
+export function SceneCard({ scene }: { scene: Scene }) {
   const video = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false); // pressed: keeps playing, with controls
   const [peek, setPeek] = useState(false); // playing only while the mouse is over it

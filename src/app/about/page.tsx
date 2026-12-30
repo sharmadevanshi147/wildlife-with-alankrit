@@ -5,7 +5,7 @@ import { Scenes } from "@/components/Scenes";
 import { about } from "@/data/about";
 import { meta } from "@/lib/seo";
 
-export const metadata = meta("About", "Ten years of photographing birds and big cats across India: the story behind the camera.", "/about/");
+export const metadata = meta("About", "More than ten years of photographing birds and big cats across India: the story behind the camera.", "/about/");
 const gap = "pt-28 lg:pt-44";
 
 export default function About() {
@@ -33,7 +33,7 @@ export default function About() {
       </section>
 
       <section className={`wrap ${gap}`}>
-        <Rise><h2 className="h-lg max-w-[14ch]">{birding.title}</h2></Rise>
+        <Rise className="centre"><h2 className="h-lg text-balance">{birding.title}</h2></Rise>
         <RevealPhoto className="mt-14 aspect-[3/2] rounded-2xl lg:aspect-[2/1]"><Photo id="about-flamingos" sizes="92vw" /></RevealPhoto>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {birding.stops.map((s, i) => <Rise key={s.name} delay={i * 0.08} className="border-t border-paper/15 pt-6"><h3 className="h-md">{s.name}</h3><p className="mt-3 max-w-[44ch] text-mist">{s.text}</p></Rise>)}
@@ -64,12 +64,12 @@ export default function About() {
       </section>
 
       <section className={`wrap ${gap}`}>
-        <Rise className="mb-10 lg:mb-14"><h2 className="h-lg">{water.title}</h2><p className="lede mt-4 max-w-[46ch]">{water.text}</p></Rise>
+        <Rise className="centre mb-10 lg:mb-14"><h2 className="h-lg">{water.title}</h2><p className="lede mt-4 max-w-[46ch]">{water.text}</p></Rise>
         <Scenes rows={water.clips} />
       </section>
 
       <section className={`wrap ${gap}`}>
-        <Rise className="mb-10 lg:mb-14"><h2 className="h-lg">{others.title}</h2><p className="lede mt-4 max-w-[46ch]">{others.text}</p></Rise>
+        <Rise className="centre mb-10 lg:mb-14"><h2 className="h-lg">{others.title}</h2><p className="lede mt-4 max-w-[46ch]">{others.text}</p></Rise>
         <Scenes rows={others.clips} />
       </section>
 
@@ -82,7 +82,7 @@ export default function About() {
       </section>
 
       <section className={`wrap ${gap}`}>
-        <Rise><h2 className="h-lg">{why.title}</h2><p className="lede mb-12 mt-5 max-w-[40ch]">{why.text}</p></Rise>
+        <Rise className="centre"><h2 className="h-lg">{why.title}</h2><p className="lede mb-12 mt-5 max-w-[40ch]">{why.text}</p></Rise>
         <div className="grid gap-10 lg:grid-cols-3">{why.list.map((w, i) => <Rise key={w.title} delay={i * 0.08} className="border-t border-paper/15 pt-6"><h3 className="h-md">{w.title}</h3><p className="mt-3 max-w-[36ch] text-mist">{w.text}</p></Rise>)}</div>
       </section>
       <BookStrip />
